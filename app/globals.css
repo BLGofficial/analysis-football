@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sofia-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sofia-condensed), var(--font-sofia-sans), ui-sans-serif, sans-serif;
+  /* Scoreboard numerals: condensed so two-digit scores stay large on a phone-width card. */
+  --font-display: var(--font-sofia-condensed), var(--font-sofia-sans), ui-sans-serif, sans-serif;
+  --color-live: var(--live);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* D3VIG palette. Light keeps the same roles with contrast-safe values; dark is the brand default. */
+:root {
+  --background: #f3f6f2;
+  --foreground: #0b120e;
+  --card: #ffffff;
+  --card-foreground: #0b120e;
+  --popover: #ffffff;
+  --popover-foreground: #0b120e;
+  --primary: #3f5a00;
+  --primary-foreground: #f4ffd6;
+  --secondary: #e4ebe5;
+  --secondary-foreground: #142019;
+  --muted: #e7ede8;
+  --muted-foreground: #56645b;
+  --accent: #e4ebe5;
+  --accent-foreground: #142019;
+  --destructive: #c8331f;
+  --border: #d5ddd7;
+  --input: #d5ddd7;
+  --ring: #6b8f00;
+  --live: #047857;
+  --chart-1: #3f5a00;
+  --chart-2: #56645b;
+  --chart-3: #87968d;
+  --chart-4: #c8331f;
+  --chart-5: #142019;
+  --radius: 0.75rem;
+  --sidebar: #eef3ef;
+  --sidebar-foreground: #0b120e;
+  --sidebar-primary: #3f5a00;
+  --sidebar-primary-foreground: #f4ffd6;
+  --sidebar-accent: #e4ebe5;
+  --sidebar-accent-foreground: #142019;
+  --sidebar-border: #d5ddd7;
+  --sidebar-ring: #6b8f00;
+}
+
+.dark {
+  --background: #060807;
+  --foreground: #e8efea;
+  --card: #0c120f;
+  --card-foreground: #e8efea;
+  --popover: #0a0f0c;
+  --popover-foreground: #e8efea;
+  --primary: #c8f23a;
+  --primary-foreground: #0a1200;
+  --secondary: #141c17;
+  --secondary-foreground: #e8efea;
+  --muted: #121a15;
+  --muted-foreground: #87968d;
+  --accent: #18221c;
+  --accent-foreground: #e8efea;
+  --destructive: #ff5b4a;
+  --border: rgb(214 236 222 / 10%);
+  --input: rgb(214 236 222 / 14%);
+  --ring: #c8f23a;
+  --live: #34d399;
+  --chart-1: #c8f23a;
+  --chart-2: #87968d;
+  --chart-3: #bccac1;
+  --chart-4: #ff5b4a;
+  --chart-5: #e8efea;
+  --sidebar: #0a0f0c;
+  --sidebar-foreground: #e8efea;
+  --sidebar-primary: #c8f23a;
+  --sidebar-primary-foreground: #0a1200;
+  --sidebar-accent: #18221c;
+  --sidebar-accent-foreground: #e8efea;
+  --sidebar-border: rgb(214 236 222 / 10%);
+  --sidebar-ring: #c8f23a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
